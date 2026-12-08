@@ -1,0 +1,7 @@
+.build/
+.swiftpm/
+Miniplayer.app/
+dist/
+.hallmark/
+.DS_Store
+*.png.tmp

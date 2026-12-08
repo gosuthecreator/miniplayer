@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Miniplayer</string>
+	<key>CFBundleExecutable</key>
+	<string>Miniplayer</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>io.github.gosuthecreator.miniplayer</string>
+	<key>CFBundleName</key>
+	<string>Miniplayer</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.music</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>MPRepository</key>
+	<string>gosuthecreator/miniplayer</string>
+	<key>MPSupportURL</key>
+	<string>https://ko-fi.com/gosuthecreator</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Miniplayer shows what is playing in Spotify and controls playback.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 gosuthecreator. Not affiliated with Spotify.</string>
+</dict>
+</plist>
