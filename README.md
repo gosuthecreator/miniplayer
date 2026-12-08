@@ -4,6 +4,12 @@
 
 A small player for the Spotify app on your Mac. It shows the song that is playing in a panel you can put anywhere: above your windows, or down on the desktop like a widget.
 
+<p align="center">
+  <img src="docs/small.png" width="360" alt="Miniplayer in the small size: cover, song, progress and playback buttons in a row">
+  &nbsp;&nbsp;
+  <img src="docs/large.png" width="200" alt="Miniplayer in the large size: cover on top, with shuffle, repeat and a volume bar">
+</p>
+
 It talks to the Spotify app directly, so there is no login, no account and no API key. Free and open source. If you like it, you can [support it on Ko-fi](https://ko-fi.com/gosuthecreator).
 
 ## Download
