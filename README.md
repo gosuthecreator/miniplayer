@@ -44,7 +44,7 @@ Then macOS asks whether Miniplayer may control Spotify. Click **OK**. If you dec
 - **Open Spotify:** click the cover.
 - **Settings:** right-click the panel, or click the note in the menu bar:
   - Shuffle, Repeat, Copy Song Link
-  - Size: Small or Large
+  - Size: Small or Large, with or without the artwork
   - Position: Above Other Windows, or On Desktop behind your windows
   - Lock Position, Hide When Spotify Is Closed, Open at Login
 

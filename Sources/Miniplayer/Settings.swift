@@ -34,11 +34,17 @@ final class Settings: ObservableObject {
         didSet { defaults.set(hidesWhenSpotifyCloses, forKey: "hidesWhenSpotifyCloses") }
     }
 
+    /// Shows the cover, and the faint tint taken from it. Off leaves only text and controls.
+    @Published var showsArtwork: Bool {
+        didSet { defaults.set(!showsArtwork, forKey: "hidesArtwork") }
+    }
+
     init() {
         layout = PlayerLayout(rawValue: defaults.string(forKey: "layout") ?? "") ?? .compact
         placement = Placement(rawValue: defaults.string(forKey: "placement") ?? "") ?? .floating
         locked = defaults.bool(forKey: "locked")
         hidesWhenSpotifyCloses = defaults.bool(forKey: "hidesWhenSpotifyCloses")
+        showsArtwork = !defaults.bool(forKey: "hidesArtwork")
     }
 
     var savedOrigin: CGPoint? {

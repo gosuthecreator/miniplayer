@@ -45,6 +45,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         settings.$layout.dropFirst().sink { [unowned self] _ in
             DispatchQueue.main.async { self.resizeToFit(keepingTopLeft: true) }
         }.store(in: &cancellables)
+        settings.$showsArtwork.dropFirst().sink { [unowned self] _ in
+            DispatchQueue.main.async { self.resizeToFit(keepingTopLeft: true) }
+        }.store(in: &cancellables)
         settings.$placement.dropFirst().sink { [unowned self] placement in
             panel.apply(placement)
         }.store(in: &cancellables)
@@ -160,6 +163,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(header("Size"))
         menu.addItem(item("Small", #selector(setCompact), checked: settings.layout == .compact))
         menu.addItem(item("Large", #selector(setLarge), checked: settings.layout == .large))
+        menu.addItem(item("Show Artwork", #selector(toggleArtwork), checked: settings.showsArtwork))
         menu.addItem(.separator())
 
         menu.addItem(header("Position"))
@@ -211,6 +215,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func copyLink() { spotify.copyLink() }
     @objc private func setCompact() { settings.layout = .compact }
     @objc private func setLarge() { settings.layout = .large }
+    @objc private func toggleArtwork() { settings.showsArtwork.toggle() }
     @objc private func setFloating() { settings.placement = .floating; panel.orderFrontRegardless() }
     @objc private func setDesktop() { settings.placement = .desktop }
     @objc private func toggleLock() { settings.locked.toggle() }

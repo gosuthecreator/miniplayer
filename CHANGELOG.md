@@ -1,3 +1,7 @@
+## Miniplayer 1.1.0
+
+- Show Artwork: turn the cover off for a smaller panel with only the song and the controls. Find it in the menu under Size.
+
 ## Miniplayer 1.0.0
 
 First release.

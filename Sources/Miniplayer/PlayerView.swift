@@ -12,7 +12,7 @@ struct PlayerView: View {
             }
         }
         .padding(Metrics.padding)
-        .background(Backdrop(ambient: spotify.ambient))
+        .background(Backdrop(ambient: settings.showsArtwork ? spotify.ambient : nil))
         .clipShape(RoundedRectangle(cornerRadius: Metrics.windowRadius, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: Metrics.windowRadius, style: .continuous)
@@ -25,14 +25,16 @@ struct PlayerView: View {
     // MARK: Small: cover on the left, everything else beside it
 
     private var compact: some View {
-        CompactPlayer(spotify: spotify)
+        CompactPlayer(spotify: spotify, showsArtwork: settings.showsArtwork)
     }
 
     // MARK: Large: cover on top
 
     private var large: some View {
         VStack(alignment: .leading, spacing: 0) {
-            ArtworkView(image: spotify.artwork, trackID: spotify.track?.id, size: 240, onTap: spotify.openSpotify)
+            if settings.showsArtwork {
+                ArtworkView(image: spotify.artwork, trackID: spotify.track?.id, size: 240, onTap: spotify.openSpotify)
+            }
             Group {
                 if let track = spotify.track {
                     VStack(alignment: .leading, spacing: 0) {
@@ -55,7 +57,7 @@ struct PlayerView: View {
                 }
             }
             .frame(width: 240, height: 160, alignment: .topLeading)
-            .padding(.top, 16)
+            .padding(.top, settings.showsArtwork ? 16 : 4)
         }
     }
 
@@ -129,13 +131,16 @@ private struct ArtworkView: View {
 
 private struct CompactPlayer: View {
     @ObservedObject var spotify: SpotifyController
+    let showsArtwork: Bool
     /// While true, the progress bar turns into a volume bar.
     @State private var volumeMode = false
     @State private var volumeModeToken = Date()
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            ArtworkView(image: spotify.artwork, trackID: spotify.track?.id, size: 84, onTap: spotify.openSpotify)
+            if showsArtwork {
+                ArtworkView(image: spotify.artwork, trackID: spotify.track?.id, size: 84, onTap: spotify.openSpotify)
+            }
             VStack(alignment: .leading, spacing: 0) {
                 if let track = spotify.track {
                     TrackInfo(track: track, titleSize: 15)
